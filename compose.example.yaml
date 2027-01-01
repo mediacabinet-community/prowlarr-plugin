@@ -1,0 +1,19 @@
+# The plugin, next to a Media Cabinet that runs already. See docs/setup.md.
+
+services:
+  prowlarr-plugin:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Media Cabinet, as this container reaches it.
+      CABINET_URL: http://mediacabinet:8420
+      # From an .env file next to this one. Keep that out of Git.
+      CABINET_PLUGIN_TOKEN: ${CABINET_PLUGIN_TOKEN:?}
+    volumes:
+      # What it's getting, so that a restart goes on with it.
+      - prowlarr-plugin:/data
+    # It has to reach Media Cabinet, Prowlarr and qBittorrent. If they're in
+    # another Compose project, add its network here and below, as `external`.
+
+volumes:
+  prowlarr-plugin:

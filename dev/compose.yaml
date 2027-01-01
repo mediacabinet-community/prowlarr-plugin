@@ -1,0 +1,48 @@
+# A throwaway Prowlarr, qBittorrent and mock indexer to develop against.
+# Started by scripts/dev-stack.mjs, which sets the variables; see
+# docs/development.md. Ports are only open on this machine. The keys are made
+# up and open nothing else.
+
+name: plugin-prowlarr-dev
+
+services:
+  indexer:
+    image: node:24-alpine
+    user: '${DEV_UID}:${DEV_GID}'
+    init: true
+    command: node /app/mock-indexer.mjs
+    environment:
+      PORT: '${INDEXER_PORT}'
+      PUBLIC_URL: 'http://127.0.0.1:${INDEXER_PORT}'
+      INTERNAL_URL: 'http://indexer:${INDEXER_PORT}'
+    volumes:
+      - ./mock-indexer.mjs:/app/mock-indexer.mjs:ro
+      - ${STACK_DIR}/clips:/clips:ro
+    ports:
+      - '127.0.0.1:${INDEXER_PORT}:${INDEXER_PORT}'
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:3.2.1
+    environment:
+      PUID: '${DEV_UID}'
+      PGID: '${DEV_GID}'
+      PROWLARR__AUTH__APIKEY: '${PROWLARR_KEY}'
+      # No sign-in page.
+      PROWLARR__AUTH__METHOD: External
+      PROWLARR__LOG__ANALYTICSENABLED: 'false'
+      PROWLARR__SERVER__PORT: '${PROWLARR_PORT}'
+    ports:
+      - '127.0.0.1:${PROWLARR_PORT}:${PROWLARR_PORT}'
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.2
+    environment:
+      PUID: '${DEV_UID}'
+      PGID: '${DEV_GID}'
+      # The same port inside and out, or it refuses the Host header.
+      WEBUI_PORT: '${QBITTORRENT_PORT}'
+    volumes:
+      - ${STACK_DIR}/qbittorrent:/config
+      - ${STACK_DIR}/downloads:/downloads
+    ports:
+      - '127.0.0.1:${QBITTORRENT_PORT}:${QBITTORRENT_PORT}'
