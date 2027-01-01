@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { Cabinet } from './cabinet.ts'
 import { Connection } from './connection.ts'
 import { Downloads } from './downloads.ts'
@@ -17,7 +16,6 @@ if (!server || !/^https?:\/\//.test(server) || !token) {
 }
 addSecret(token)
 
-const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const jobs = new Jobs(process.env.PLUGIN_DATA_DIR ?? 'data')
 const cabinet = new Cabinet(server, token)
 const downloads = new Downloads(jobs, cabinet)
@@ -37,7 +35,8 @@ const connection = new Connection({
   hello: {
     protocol: 1,
     name: 'Prowlarr',
-    version,
+    // The Docker image has it from its build.
+    version: process.env.PLUGIN_VERSION ?? 'dev',
     capabilities: { fetcher: { search: true, cancel: true, packs: true } },
     settings: FIELDS,
   },

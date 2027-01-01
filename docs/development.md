@@ -69,6 +69,12 @@ The releases are at the top of `dev/mock-indexer.mjs`. Searches ignore the year,
 | `-ORDER` | a season with more episodes than it has, so in another order |
 | `-WRONG`, `-WRONGYEAR`, `-OTHER` | another title, year or episode, with more seeders than the right ones |
 
+## The image, and releases
+
+`scripts/build-image.sh` builds the Docker image on this machine, as `media-cabinet-prowlarr:local`.
+
+To release, run **Actions → Release → Run workflow** on GitHub. It takes the next number (`v1`, `v2`, …) from the tags, runs the checks, pushes the image to GHCR as that number and as `latest`, and makes the GitHub release. The end-to-end test needs Media Cabinet's source, so it isn't part of that: run `scripts/dev-stack.mjs test` first.
+
 ## Keeping these docs current
 
 They describe Media Cabinet as of commit `754be81` (Jan 1, 2027). In its repository, the sources are:

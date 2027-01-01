@@ -3,7 +3,7 @@
 It needs Media Cabinet 2026.4.0 or newer, Prowlarr with at least one torrent indexer, and qBittorrent 5.2 or newer. It opens no port and needs no access to your files.
 
 1. In Media Cabinet, add a plugin in **Manage → Integrations** and copy its token. It's shown once.
-2. Copy `compose.example.yaml` to `compose.yaml`, put `CABINET_PLUGIN_TOKEN=mcplugin_…` in an `.env` file next to it, and run `docker compose up -d --build`. Without Docker: Node 24, the variables below, and `node src/main.ts`.
+2. Copy `compose.example.yaml` to `compose.yaml`, put `CABINET_PLUGIN_TOKEN=mcplugin_…` in an `.env` file next to it, and run `docker compose up -d`. To run an image you built yourself, run `scripts/build-image.sh` first and set `image: media-cabinet-prowlarr:local`. Without Docker: Node 24, the variables below, and `node src/main.ts`.
 3. The plugin now shows as connected in **Manage → Integrations**. Fill in its settings there. They're tried before they're saved.
 
 | Variable | |
