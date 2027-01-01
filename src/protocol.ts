@@ -49,6 +49,8 @@ export interface Covers {
 export interface FetcherPick {
   item?: Item | null
   result_id: string
+  /** Without `episodes`, when the item has a file. */
+  replace?: boolean | null
   series_id?: number | null
   episodes?: { item_id: number; replace?: boolean }[]
 }

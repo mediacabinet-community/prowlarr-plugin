@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Media Cabinet, the plugin part",
-    "description": "Cut from the openapi.json of Media Cabinet, at commit 754be81.",
+    "description": "Cut from the openapi.json of Media Cabinet, just after commit 754be81.",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -639,6 +639,13 @@
               }
             ]
           },
+          "replace": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Without `episodes`, when `item` has a file: whether to replace it, or\nkeep both. Left out when it has none."
+          },
           "result_id": {
             "type": "string"
           },
@@ -824,7 +831,7 @@
           },
           "replace": {
             "type": "boolean",
-            "description": "Remove the items' existing files (an upgrade). Off by default."
+            "description": "Remove the items' existing files. Off by default: they're kept as other\nversions, and the new one plays first."
           }
         }
       },
@@ -847,7 +854,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Files the items already have, kept next to this one: all of them unless\n`replace` was asked, and otherwise those that also hold other episodes,\nother parts of the movie, and files on read-only folders."
+            "description": "Files the items already have, kept next to this one: all of them unless\n`replace` was asked, and otherwise those that also hold other episodes\nnot replaced yet, other parts of the movie, and files on read-only\nfolders."
           },
           "file_id": {
             "type": "integer",
@@ -918,7 +925,7 @@
           },
           "replace": {
             "type": "boolean",
-            "description": "Replace the files it has."
+            "description": "Replace the files it has, instead of keeping both."
           }
         }
       },

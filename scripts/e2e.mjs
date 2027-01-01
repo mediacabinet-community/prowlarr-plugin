@@ -76,12 +76,15 @@ const itemOf = (title, number) =>
 const find = async (item) =>
   (await api('POST', `/items/${item.item_id}/fetchers/${id}/search`)).results
 
-async function pick(item, ending) {
+async function pick(item, ending, replace) {
   const results = await find(item)
   const result = results.find((r) => r.title.endsWith(ending))
   assert.ok(result, `${ending} isn't among ${results.map((r) => r.title)}`)
   const send = () =>
-    api('POST', `/items/${item.item_id}/fetchers/${id}/pick`, { result_id: result.id })
+    api('POST', `/items/${item.item_id}/fetchers/${id}/pick`, {
+      result_id: result.id,
+      replace,
+    })
   await send()
   return send
 }
@@ -263,12 +266,27 @@ async function main() {
       return files.filter((f) => f.status === 'present').map((f) => f.relative_path)
     }
     assert.equal((await filesOf(had[0])).length, 1)
-    // The file with both stays next to these: each import replaces only what's
-    // for its own episode alone.
-    assert.ok((await filesOf(had[1])).some((f) => f.endsWith('S02E02.1080p.WEB-DL.H264-PACK.mkv')))
+    // The file with both goes once both are replaced.
+    assert.equal((await filesOf(had[1])).length, 1)
+    assert.equal((await filesOf(had[2])).length, 1)
     const left = (await api('GET', '/wanted?limit=1000')).items
     assert.ok(!left.some((i) => missing.some((m) => m.item_id === i.item_id)))
     step('a pack brings what’s missing and replaces what was asked to be')
+
+    // The plugin's own setting is off, so only the choice can delete the old file.
+    // Another resolution each time: the mock's files are the same otherwise, and
+    // the server refuses one that it has.
+    const only = async (ending, count) => {
+      const files = await filesOf(four)
+      return files.length === count && files.some((f) => f.includes(ending))
+    }
+    await pick(four, '720p.HDTV.x264-MOCK', true)
+    await until('only the new file', () => only('720p.HDTV.x264-MOCK', 1))
+    await reportIs(four, 'complete')
+    await pick(four, 'S02E04.1080p.WEB-DL.H264-MOCK', false)
+    await until('both files', () => only('1080p.WEB-DL.H264-MOCK', 2))
+    await reportIs(four, 'complete')
+    step('for a single episode, the old files are kept or deleted as chosen')
   }
   // All of them to the end, so that one failure doesn't hide another.
   const parts = [failing(), waiting(), imported(first, 'WEB-DL.H264-MOCK'), packs()]
@@ -291,7 +309,7 @@ async function main() {
   await cancel(bunny)
   assert.equal(await report(bunny), undefined)
   const left = (await torrents()).map((t) => t.name)
-  assert.equal(left.length, 4, `left in qBittorrent: ${left}`)
+  assert.equal(left.length, 6, `left in qBittorrent: ${left}`)
   step('cancel removed the torrent and the report; the imported ones go on seeding')
 
   for (const key of [settings.prowlarr_api_key, settings.qbittorrent_api_key]) {

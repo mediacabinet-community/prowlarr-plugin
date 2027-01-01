@@ -26,7 +26,7 @@ A file can be in both the library and qBittorrent without taking double the spac
 
 - **Seeding**: finished torrents stay in qBittorrent, which stops or removes them by its own limits.
 - **Cancel** removes the torrent and its files, unless the torrent was in qBittorrent before the plugin wanted it.
-- **Upgrades** are added next to the old file, unless "Replace the old file" is on. When Media Cabinet asks what to replace, as it does for packs, that goes before the setting.
-- **Packs**: only the episodes you choose are downloaded. If one of them is half of a double episode, you get both. A double episode in the library isn't replaced by two single files: it stays next to them, and you can delete it yourself.
+- **Upgrades**: when there's a file already, Media Cabinet asks whether to keep or delete it. That goes before the "Replace the old file" setting, which only counts when Media Cabinet didn't ask.
+- **Packs**: only the episodes you choose are downloaded. If one of them is half of a double episode, you get both. A double episode in the library is only deleted once both of its episodes are replaced.
 - **Cancelling a pack** keeps the torrent if an episode of it was imported already, so that it goes on seeding.
 - **Nothing found?** The log says how many releases were left out and why. `unreadable` is the right title, with something after it that the plugin can't make sense of.

@@ -77,7 +77,7 @@ To release, run **Actions → Release → Run workflow** on GitHub. It takes the
 
 ## Keeping these docs current
 
-They describe Media Cabinet as of commit `754be81` (Jan 1, 2027). In its repository, the sources are:
+They describe Media Cabinet as of commit `754be81` (Jan 1, 2027), plus keeping several files per item, which came right after it. In its repository, the sources are:
 
 - `docs/plugins.md`: the design, with reasons
 - `crates/core/src/plugins/protocol.rs`: the messages

@@ -50,7 +50,8 @@ const connection = new Connection({
     'fetcher.search_series': async ({ series, find }: { series: Series; find: number[] }) => ({
       results: await searches.searchSeries(ready().prowlarr, series, find),
     }),
-    'fetcher.pick': ({ item, result_id: id, series_id: seriesId, episodes = [] }: FetcherPick) => {
+    'fetcher.pick': (params: FetcherPick) => {
+      const { item, result_id: id, replace, series_id: seriesId, episodes = [] } = params
       ready()
       const ids = episodes.length > 0 ? episodes.map((e) => e.item_id) : [item!.item_id]
       const left = downloads.notYet(ids, id)
@@ -64,7 +65,7 @@ const connection = new Connection({
       const picked = left.map((itemId) => ({
         item: itemId === item?.item_id ? item : itemOf(kept.series!, itemId),
         // Without a choice it goes by the setting.
-        replace: episodes.find((e) => e.item_id === itemId)?.replace ?? null,
+        replace: episodes.find((e) => e.item_id === itemId)?.replace ?? replace ?? null,
       }))
       downloads.pick(id, kept, picked)
       return {}

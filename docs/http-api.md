@@ -103,7 +103,7 @@ Hands over a finished video file. The server names it, puts it in the right libr
 - `ordering`: the order the numbers in `episodes` are in; the series' default if left out.
 - `mode`: `hardlink` (default; a copy if it's on another file system), `copy` or `move`. Use `hardlink` or `copy` if something still needs the original file, such as a torrent that's seeding.
 - `naming`: `layout` (default) renames it like the rest of the library, `keep` keeps its name.
-- `replace`: deletes the files the item already has. For upgrades. Off, the new file is added next to them as another version.
+- `replace`: deletes the files the item already has. Off, they're kept: the new file is added as another version, which plays first. If the layout gives both the same name, the new one gets its resolution or a number added, such as `… - 1080p.mkv`. Importing the very same file again is refused with 409.
 - `dry_run`: answers with what would happen, and changes nothing. Useful for finding out if the server can see a path.
 
 Subtitles named after the video come along by themselves.
